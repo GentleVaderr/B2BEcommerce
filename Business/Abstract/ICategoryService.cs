@@ -8,7 +8,7 @@ namespace Business.Abstract
     public interface ICategoryService
     {
         List<Category> GetAll();
-        Category GetById(int id);
+        Category? GetById(int id);
         void Update(Category category);
         void Delete(Category category);
         void Add(Category category);

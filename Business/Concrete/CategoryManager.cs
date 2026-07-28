@@ -1,4 +1,5 @@
 ﻿using Business.Abstract;
+using DataAccess.Abstract;
 using Entities.Concrete;
 using System;
 using System.Collections.Generic;
@@ -8,34 +9,34 @@ namespace Business.Concrete
 {
     public class CategoryManager : ICategoryService
     {
-        private readonly ICategoryService _categoryService;
-        public CategoryManager(ICategoryService categoryService)
+        private readonly ICategoryDal _categoryDal;
+        public CategoryManager(ICategoryDal categoryDal)
         {
-            _categoryService = categoryService;
+            _categoryDal = categoryDal;
         }
         public void Add(Category category)
         {
-            _categoryService.Add(category);
+            _categoryDal.Add(category);
         }
 
         public void Delete(Category category)
         {
-            _categoryService?.Delete(category);
+            _categoryDal?.Delete(category);
         }
 
         public List<Category> GetAll()
         {
-            return _categoryService.GetAll();
+            return _categoryDal.GetAll();
         }
 
-        public Category GetById(int id)
+        public Category? GetById(int id)
         {
-            return _categoryService.GetById(id);
+            return _categoryDal.Get(ct => ct.Id == id);
         }
 
         public void Update(Category category)
         {
-            _categoryService.Update(category);
+            _categoryDal.Update(category);
         }
     }
 }
