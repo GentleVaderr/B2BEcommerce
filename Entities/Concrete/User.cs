@@ -13,5 +13,7 @@ namespace Entities.Concrete
         public string PasswordHash { get; set; } = string.Empty;
         public string Role { get; set; } = "Customer";
         public List<Order> Orders { get; set; } = new();
+        public int? CompanyId { get; set; }
+        public Company? Company { get; set; }
     }
 }
