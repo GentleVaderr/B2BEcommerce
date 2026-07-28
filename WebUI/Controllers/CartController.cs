@@ -151,6 +151,8 @@ namespace WebUI.Controllers
                 _cartItemService.Delete(item);
             }
 
+            TempData["SuccessfulOrderId"] = newOrder.Id.ToString();
+
             return RedirectToAction("Index");
         }
 

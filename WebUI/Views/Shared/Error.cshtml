@@ -23,3 +23,14 @@
     For local debugging, enable the <strong>Development</strong> environment by setting the <strong>ASPNETCORE_ENVIRONMENT</strong> environment variable to <strong>Development</strong>
     and restarting the app.
 </p>
+
+@section Scripts {
+    <script>
+        let errorPageUrl = window.location.pathname;
+
+        gtag('event', 'exception', {
+            'description': '500 Sunucu Hatası (C#) - Patlayan Sayfa: ' + errorPageUrl,
+            'fatal': true 
+        });
+    </script>
+}

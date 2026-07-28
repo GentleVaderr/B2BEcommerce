@@ -130,3 +130,114 @@
 
     </div>
 </div>
+
+
+@if (Model?.CartItems?.Count > 0)
+{
+    @section Scripts {
+        <script>
+            gtag('event', 'view_cart', {
+                currency: 'TRY',
+                price: @Model.CartTotalAmount.ToString("0.00").Replace(",", "."),
+                value: 0,
+                items: [
+                    @{
+                        int i = 0;
+                    }
+        }
+                    @foreach (var item in Model.CartItems)
+                    {
+                                <text>
+                                {
+                                                // --- MEVCUT DOLU VERİLER ---
+                                        item_id: '@item.ProductId',
+                                        item_name: '@Html.Raw(item.ProductName)',
+                                        price: @item.Price.ToString("0.00").Replace(",", "."),
+                                        quantity: @item.Quantity,
+                                        index: @i,
+
+                                        // --- SONRADAN DOLDURULACAK BOŞ ALANLAR ---
+                                        excel_basket: "",
+                                        affiliation: "",
+                                        coupon: "",
+                                        discount: 0.0,
+                                        item_brand: "",
+                                        item_category: "",
+                                        item_category2: "",
+                                        item_category3: "",
+                                        item_list_id: "",
+                                        item_list_name: "",
+                                        item_variant: "",
+                                        kdv_price: 0.0,
+                                        in_stock: false,
+                                        stock_limit: "",
+                                        order_limit: ""
+                                },
+                                </text>
+                                i++;
+                    }       
+                ]
+            });
+        </script>
+    }
+}
+
+@if (TempData["SuccessfulOrderId"] != null)
+{
+    @section Scripts {
+        <script>
+            var currentOrderId = '@TempData["SuccessfulOrderId"]';
+
+            gtag('event', 'purchase', {
+                transaction_id: currentOrderId,
+                currency: 'TRY',
+                value: @Model?.CartItems?.Sum(x => x.Price * x.Quantity).ToString("0.00").Replace(",", "."),
+                kdv_exclude_value: 0.0,
+                coupon: "",
+                sending_date: "",
+                routine_order: false,
+                sas_no: "",
+                shipping_tier: "",
+
+                items: [
+                    @{
+                        int j = 0;
+                    }
+                    @foreach (var item in Model!.CartItems!)
+                    {
+                            <text>
+                                {
+                                   
+                                    item_id: '@item.ProductId',
+                                    item_name: '@Html.Raw(item.ProductName)',
+                                    excel_basket: "", 
+                                    affiliation: "",
+                                    coupon: "",
+                                    discount: 0.0,
+                                    index: @j,
+                                    item_brand: "",
+                                    item_category: "",
+                                    item_category2: "",
+                                    item_category3: "",
+                                    item_list_id: "",
+                                    item_list_name: "",
+                                    item_variant: "",
+                                    price: @item.Price.ToString("0.00").Replace(",", "."),
+                                    kdv_price: 0.0,
+                                    quantity: @item.Quantity,
+                                    in_stock: true, 
+                                    stock_limit: "", 
+                                    order_limit: ""  
+                                }
+                                @if (j < Model.CartItems.Count - 1)
+                                {
+                                    <text>,</text>
+                                }
+                            </text>
+                            j++;
+                    }
+                ]
+            });
+        </script>
+    }
+}

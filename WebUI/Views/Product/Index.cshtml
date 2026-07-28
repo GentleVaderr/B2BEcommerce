@@ -1,7 +1,6 @@
 ﻿@model List<Entities.DTOs.ProductDto>
 
 @{
-    // Bu sayfanın başlığı
     ViewData["Title"] = "Ürün Kataloğu";
 }
 
@@ -11,33 +10,28 @@
     </div>
 
     <div class="row">
-        @* C# döngüsü başlıyor! Gelen her ürün için bir HTML kartı basılacak *@
         @foreach (var item in Model)
         {
             <div class="col-md-3 mb-4">
-                <!-- Kurumsal, keskin hatlı ve gölgeli (shadow-sm) tasarım -->
                 <div class="card h-100 shadow-sm border-0 rounded-0 bg-light">
-                    <!-- Ürün Görseli -->
                     <img src="@item.ImageUrl" class="card-img-top rounded-0" alt="@item.Name" style="height: 200px; object-fit: cover;">
-
                     <div class="card-body text-center">
                         <h5 class="card-title fw-bold text-dark">@item.Name</h5>
                         <p class="card-text text-muted small">Stok: @item.Stock Adet</p>
-
-                        <!-- Fiyatı C (Currency - Para Birimi) formatında yazdırıyoruz -->
                         <h4 class="text-primary fw-bold mb-3">@item.Price.ToString("C")</h4>
-
-                        <!-- Sepete Ekle Butonu -->
-                        <!-- Ürünün ID'sini arka plana gönderecek olan Form -->
                         <form asp-controller="Cart" asp-action="AddToCart" method="post" class="w-100">
-
-                            <!-- Kullanıcının görmediği ama arka plana gidecek olan Ürün ID'si -->
                             <input type="hidden" name="productId" value="@item.Id" />
 
-                            <!-- Butonun kendisi (Kendi tasarımındaki CSS sınıflarını (class) koruyabilirsin) -->
-                            <button type="submit" class="btn btn-dark rounded-0 w-100 fw-bold">
+                            <!-- GA4 Takibi için güncellenen buton -->
+                            <button type="submit"
+                                    class="btn btn-dark rounded-0 w-100 fw-bold btn-add-to-cart"
+                                    data-id="@item.Id"
+                                    data-name="@item.Name"
+                                    data-price="@item.Price.ToString("0.00").Replace(",", ".")"
+                                    data-stock="@item.Stock">
                                 Sepete Ekle
                             </button>
+
                         </form>
                     </div>
                 </div>
@@ -45,3 +39,90 @@
         }
     </div>
 </div>
+
+@if (Model != null && Model.Any())
+{
+    @section Scripts {
+        <script>
+            gtag('event', 'view_item_list', {
+                item_list_id: "urun_katalogu",
+                item_list_name: "Ürün Kataloğu",
+                items: [
+                    @{
+                        int j = 0;
+                    }
+                    @foreach (var item in Model)
+                    {
+                            <text>
+                                {
+                                    item_id: '@item.Id',
+                                    item_name: '@Html.Raw(item.Name)',
+                                    affiliation: "",
+                                    coupon: "",
+                                    discount: 0.0,
+                                    index: @j,
+                                    item_brand: "",
+                                    item_category: "",
+                                    item_category2: "",
+                                    item_category3: "",
+                                    item_list_id: "urun_katalogu",
+                                    item_list_name: "Ürün Kataloğu",
+                                    item_variant: "",
+                                    price: @item.Price.ToString("0.00").Replace(",", "."),
+                                    quantity: 1,
+                                    in_stock: @(item.Stock > 0 ? "true" : "false"),
+                                    stock_limit: '@item.Stock',
+                                    order_limit: ""
+                                }
+                                @if (j < Model.Count - 1)
+                                {
+                                    <text>,</text>
+                                }
+                            </text>
+                            j++;
+                    }
+                ]
+            });
+
+                document.addEventListener('click', function (event) {
+                const targetBtn = event.target.closest('.btn-add-to-cart');
+
+                if (targetBtn) {
+                    let pId = targetBtn.getAttribute('data-id');
+                    let pName = targetBtn.getAttribute('data-name');
+                    let pPrice = parseFloat(targetBtn.getAttribute('data-price') || "0");
+                    let pStock = parseInt(targetBtn.getAttribute('data-stock') || "0");
+
+                    gtag('event', 'add_to_cart', {
+                        currency: 'TRY',
+                        value: pPrice,
+                        items: [
+                            {
+                                item_id: pId,
+                                item_name: pName,
+                                excel_basket: "",
+                                affiliation: "",
+                                coupon: "",
+                                discount: 0.0,
+                                index: 0,
+                                item_brand: "",
+                                item_category: "",
+                                item_category2: "",
+                                item_category3: "",
+                                item_list_id: "",
+                                item_list_name: "",
+                                item_variant: "",
+                                price: pPrice,
+                                kdv_price: 0.0,
+                                quantity: 1,
+                                in_stock: pStock > 0,
+                                stock_limit: pStock.toString(),
+                                order_limit: ""
+                            }
+                        ]
+                    });
+                }
+            });
+        </script>
+    }
+}
