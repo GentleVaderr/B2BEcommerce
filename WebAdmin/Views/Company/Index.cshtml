@@ -1,0 +1,52 @@
+﻿@model List<Entities.Concrete.Company>
+
+@{
+    ViewData["Title"] = "Firma Yönetimi";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0 rounded-0">
+        <div class="card-header bg-dark text-white rounded-0 d-flex justify-content-between align-items-center">
+            <h4 class="mb-0 fw-bold">Kayıtlı Firmalar</h4>
+            <a href="/Company/Create" class="btn btn-light btn-sm rounded-0 fw-bold">+ Yeni Firma Ekle</a>
+        </div>
+        <div class="card-body bg-light">
+            @if (Model != null && Model.Any())
+            {
+                <table class="table table-hover table-bordered mb-0 bg-white">
+                    <thead class="table-light">
+                        <tr>
+                            <th style="width: 5%;">#ID</th>
+                            <th>Firma Adı</th>
+                            <th style="width: 25%;" class="text-center">İşlemler</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var company in Model)
+                        {
+                            <tr>
+                                <td>@company.Id</td>
+                                <td class="fw-bold align-middle">@company.Name</td>
+                                <td class="text-center">
+                                    <a href="/Company/Details/@company.Id" class="btn btn-outline-primary btn-sm rounded-0 px-3">
+                                        <i class="bi bi-people"></i> Kullanıcılar
+                                    </a>
+                                    <!-- Silme işlemi için küçük bir buton -->
+                                    <a href="/Company/Delete/@company.Id" class="btn btn-outline-danger btn-sm rounded-0 px-3" onclick="return confirm('Bu firmayı silmek istediğinize emin misiniz?');">
+                                        Sil
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+            else
+            {
+                <div class="alert alert-warning rounded-0 mb-0">
+                    Sistemde henüz kayıtlı bir firma bulunmamaktadır.
+                </div>
+            }
+        </div>
+    </div>
+</div>

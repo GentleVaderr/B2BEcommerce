@@ -8,5 +8,6 @@ namespace DataAccess.Abstract
 {
     public interface ICompanyDal : IEntityRepository<Company>
     {
+        Company? GetCompanyWithUsers(int companyId);
     }
 }

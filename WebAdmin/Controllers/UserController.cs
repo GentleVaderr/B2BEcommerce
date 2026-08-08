@@ -2,6 +2,7 @@
 using Entities.Concrete;
 using Microsoft.AspNetCore.Mvc;
 using WebAdmin.Filters;
+using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace WebAdmin.Controllers
 {
@@ -9,10 +10,12 @@ namespace WebAdmin.Controllers
     public class UserController : Controller
     {
         private readonly IUserService _userService;
+        private readonly ICompanyService _companyService;
 
-        public UserController(IUserService userService)
+        public UserController(IUserService userService, ICompanyService companyService)
         {
             _userService = userService;
+            _companyService = companyService;
         }
 
         // Kullanıcı Listesi
@@ -26,6 +29,9 @@ namespace WebAdmin.Controllers
         [HttpGet]
         public IActionResult Create()
         {
+            var companies = _companyService.GetAll();
+            ViewBag.Companies = new SelectList(companies, "Id", "Name");
+
             return View();
         }
 
@@ -85,5 +91,7 @@ namespace WebAdmin.Controllers
 
             return RedirectToAction("Index");
         }
+
+        
     }
 }

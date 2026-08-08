@@ -15,12 +15,18 @@ builder.Services.AddScoped<IProductService, ProductManager>();
 builder.Services.AddScoped<IUserService, UserManager>();
 builder.Services.AddScoped<IOrderDetailService, OrderDetailManager>();
 builder.Services.AddScoped<ICartItemService, CartItemManager>();
+builder.Services.AddScoped<ICompanyService, CompanyManager>();
+builder.Services.AddScoped<ICatalogService, CatalogManager>();
+builder.Services.AddScoped<ICategoryService, CategoryManager>();
 
 builder.Services.AddScoped<IOrderDal, EfOrderDal>();
 builder.Services.AddScoped<IProductDal, EfProductDal>();
 builder.Services.AddScoped<IUserDal, EfUserDal>();
 builder.Services.AddScoped<IOrderDetailDal, EfOrderDetailDal>();
 builder.Services.AddScoped<ICartItemDal, EfCartItemDal>();
+builder.Services.AddScoped<ICompanyDal, EfCompanyDal>();
+builder.Services.AddScoped<ICatalogDal, EfCatalogDal>();
+builder.Services.AddScoped<ICategoryDal, EfCategoryDal>();
 
 var app = builder.Build();
 

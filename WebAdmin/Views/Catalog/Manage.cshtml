@@ -1,0 +1,82 @@
+﻿@model Entities.Concrete.Catalog
+@{
+    ViewData["Title"] = Model.Name + " Yönetimi";
+}
+
+<div class="container mt-4">
+    <h3 class="fw-bold mb-4">@Model.Name - Yönetim Paneli</h3>
+
+    <div class="row">
+        <!-- SOL TARAF: KATEGORİLER -->
+        <div class="col-md-7">
+            <div class="card shadow-sm border-0 rounded-0 mb-4">
+                <div class="card-header bg-dark text-white rounded-0 d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0 fw-bold">İçerikteki Kategoriler</h5>
+                    <a href="/Category/Create?catalogId=@Model.Id" class="btn btn-light btn-sm rounded-0">Yeni Kategori Ekle</a>
+                </div>
+                <div class="card-body bg-light">
+                    <ul class="list-group rounded-0">
+                        @if (Model.Categories != null && Model.Categories.Any())
+                        {
+                            foreach (var cat in Model.Categories)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <span>@cat.Name</span>
+                                    <a href="/Category/Delete/@cat.Id" class="btn btn-outline-danger btn-sm rounded-0" onclick="return confirm('Bu kategoriyi tamamen silmek istediğinize emin misiniz?');">Sil</a>
+                                </li>
+                            }
+                        }
+                        else
+                        {
+                            <li class="list-group-item text-muted">Bu kataloğa ait kategori bulunamadı.</li>
+                        }
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SAĞ TARAF: FİRMA YETKİLENDİRME -->
+        <div class="col-md-5">
+            <div class="card shadow-sm border-0 rounded-0">
+                <div class="card-header bg-secondary text-white rounded-0">
+                    <h5 class="mb-0 fw-bold">Kataloğa Erişim Yetkisi Olan Firmalar</h5>
+                </div>
+                <div class="card-body bg-white border-bottom">
+                    <!-- Yeni Firma Ekleme Formu -->
+                    <form asp-controller="Catalog" asp-action="AssignCompany" method="post" class="d-flex">
+                        <input type="hidden" name="catalogId" value="@Model.Id" />
+                        <select name="companyId" asp-items="ViewBag.Companies" class="form-select rounded-0 me-2" required>
+                            <option value="">-- Firma Seçin --</option>
+                        </select>
+                        <button type="submit" class="btn btn-success rounded-0 px-4">Yetki Ver</button>
+                    </form>
+                </div>
+                <div class="card-body bg-light">
+                    <!-- Yetkili Firmalar Listesi -->
+                    @if (Model.Companies != null && Model.Companies.Any())
+                    {
+                        <table class="table table-sm table-bordered bg-white mb-0">
+                            <tbody>
+                                @foreach (var company in Model.Companies)
+                                {
+                                    <tr>
+                                        <td><i class="bi bi-building text-primary me-2"></i> @company.Name</td>
+                                        <td class="text-end" style="width: 80px;">
+                                            <a href="/Catalog/RemoveCompany?catalogId=@Model.Id&companyId=@company.Id" class="btn btn-outline-danger btn-sm rounded-0" onclick="return confirm('Bu firmanın bu kataloğu görme yetkisini kaldırmak istediğinize emin misiniz?')">Kaldır</a>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                    else
+                    {
+                        <div class="alert alert-warning rounded-0 mb-0">
+                            Bu kataloğu henüz hiçbir firma görüntüleyemez.
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -11,9 +11,11 @@ namespace Entities.Concrete
         public string? Name { get; set; }
         public int? ParentId { get; set; }
         public Category? ParentCategory { get; set; }
+        public int CatalogId { get; set; }
+        public Catalog? Catalog { get; set; }
         public ICollection<Category> SubCategories { get; set; } = new List<Category>();
         public ICollection<Product> Products { get; set; } = new List<Product>();
-        public ICollection<CompanyCategory> CompanyCategories { get; set; } = new List<CompanyCategory>();
+        
 
     }
 }

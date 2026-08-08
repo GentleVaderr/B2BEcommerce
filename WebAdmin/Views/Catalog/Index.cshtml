@@ -1,0 +1,38 @@
+﻿@model List<Entities.Concrete.Catalog>
+@{
+    ViewData["Title"] = "Katalog Yönetimi";
+}
+
+<div class="container mt-4">
+    <div class="card shadow-sm border-0 rounded-0">
+        <div class="card-header bg-dark text-white rounded-0 d-flex justify-content-between align-items-center">
+            <h4 class="mb-0 fw-bold">Kayıtlı Kataloglar</h4>
+            <a href="/Catalog/Create" class="btn btn-light btn-sm rounded-0 fw-bold">+ Yeni Katalog Ekle</a>
+        </div>
+        <div class="card-body bg-light">
+            <table class="table table-hover table-bordered mb-0 bg-white">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 5%;">#ID</th>
+                        <th>Katalog Adı</th>
+                        <th style="width: 20%;" class="text-center">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var catalog in Model)
+                    {
+                        <tr>
+                            <td>@catalog.Id</td>
+                            <td class="fw-bold align-middle">@catalog.Name</td>
+                            <td class="text-center">
+                                <a href="/Catalog/Manage/@catalog.Id" class="btn btn-primary btn-sm rounded-0 px-3">
+                                    <i class="bi bi-gear"></i> İçeriği Yönet
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

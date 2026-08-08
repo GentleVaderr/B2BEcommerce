@@ -1,6 +1,7 @@
 ﻿using Business.Abstract;
 using DataAccess.Abstract;
 using Entities.Concrete;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -37,6 +38,10 @@ namespace Business.Concrete
         public void Update(Company company)
         {
             _companyDal.Update(company);
+        }
+        public Company? GetCompanyWithUsers(int companyId)
+        {
+            return _companyDal.GetCompanyWithUsers(companyId);
         }
     }
 }

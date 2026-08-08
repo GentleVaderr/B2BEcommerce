@@ -38,5 +38,9 @@ namespace Business.Concrete
         {
             _categoryDal.Update(category);
         }
+        public void DeleteCategoryWithSubCategories(int categoryId)
+        {
+            _categoryDal.DeleteCategoryWithSubCategories(categoryId);
+        }
     }
 }

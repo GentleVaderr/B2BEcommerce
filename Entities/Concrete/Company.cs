@@ -9,7 +9,8 @@ namespace Entities.Concrete
     {
         public int Id { get; set; }
         public string? Name { get; set; }
-        public ICollection<CompanyCategory> CompanyCategories { get; set; } = new List<CompanyCategory>();
+        public ICollection<User> Users { get; set; } = new List<User>();
+        public ICollection<Catalog> Catalogs { get; set; } = new List<Catalog>();
 
     }
 }

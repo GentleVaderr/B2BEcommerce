@@ -12,5 +12,6 @@ namespace Business.Abstract
         void Update(Company company);
         void Delete(Company company);
         void Add(Company company);
+        Company? GetCompanyWithUsers(int companyId);
     }
 }

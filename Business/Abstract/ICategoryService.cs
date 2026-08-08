@@ -12,6 +12,7 @@ namespace Business.Abstract
         void Update(Category category);
         void Delete(Category category);
         void Add(Category category);
+        void DeleteCategoryWithSubCategories(int categoryId);
 
     }
 }

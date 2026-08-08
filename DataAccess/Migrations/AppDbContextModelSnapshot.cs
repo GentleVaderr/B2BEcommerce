@@ -22,7 +22,22 @@ namespace DataAccess.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("Entities.Concrete.Category", b =>
+            modelBuilder.Entity("CatalogCompany", b =>
+                {
+                    b.Property<int>("CatalogsId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CompaniesId")
+                        .HasColumnType("int");
+
+                    b.HasKey("CatalogsId", "CompaniesId");
+
+                    b.HasIndex("CompaniesId");
+
+                    b.ToTable("CatalogCompany");
+                });
+
+            modelBuilder.Entity("Entities.Concrete.Catalog", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -33,10 +48,31 @@ namespace DataAccess.Migrations
                     b.Property<string>("Name")
                         .HasColumnType("nvarchar(max)");
 
+                    b.HasKey("Id");
+
+                    b.ToTable("Catalogs");
+                });
+
+            modelBuilder.Entity("Entities.Concrete.Category", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CatalogId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int?>("ParentId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("CatalogId");
 
                     b.HasIndex("ParentId");
 
@@ -57,21 +93,6 @@ namespace DataAccess.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Companies");
-                });
-
-            modelBuilder.Entity("Entities.Concrete.CompanyCategory", b =>
-                {
-                    b.Property<int>("CompanyId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("CategoryId")
-                        .HasColumnType("int");
-
-                    b.HasKey("CompanyId", "CategoryId");
-
-                    b.HasIndex("CategoryId");
-
-                    b.ToTable("CompanyCategories");
                 });
 
             modelBuilder.Entity("Entities.Concrete.FrontEnd.CartItem", b =>
@@ -220,33 +241,37 @@ namespace DataAccess.Migrations
                     b.ToTable("Users");
                 });
 
+            modelBuilder.Entity("CatalogCompany", b =>
+                {
+                    b.HasOne("Entities.Concrete.Catalog", null)
+                        .WithMany()
+                        .HasForeignKey("CatalogsId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Entities.Concrete.Company", null)
+                        .WithMany()
+                        .HasForeignKey("CompaniesId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Entities.Concrete.Category", b =>
                 {
+                    b.HasOne("Entities.Concrete.Catalog", "Catalog")
+                        .WithMany("Categories")
+                        .HasForeignKey("CatalogId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.HasOne("Entities.Concrete.Category", "ParentCategory")
                         .WithMany("SubCategories")
                         .HasForeignKey("ParentId")
                         .OnDelete(DeleteBehavior.Restrict);
 
+                    b.Navigation("Catalog");
+
                     b.Navigation("ParentCategory");
-                });
-
-            modelBuilder.Entity("Entities.Concrete.CompanyCategory", b =>
-                {
-                    b.HasOne("Entities.Concrete.Category", "Category")
-                        .WithMany("CompanyCategories")
-                        .HasForeignKey("CategoryId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Entities.Concrete.Company", "Company")
-                        .WithMany("CompanyCategories")
-                        .HasForeignKey("CompanyId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.Navigation("Category");
-
-                    b.Navigation("Company");
                 });
 
             modelBuilder.Entity("Entities.Concrete.FrontEnd.CartItem", b =>
@@ -300,16 +325,19 @@ namespace DataAccess.Migrations
             modelBuilder.Entity("Entities.Concrete.User", b =>
                 {
                     b.HasOne("Entities.Concrete.Company", "Company")
-                        .WithMany()
+                        .WithMany("Users")
                         .HasForeignKey("CompanyId");
 
                     b.Navigation("Company");
                 });
 
+            modelBuilder.Entity("Entities.Concrete.Catalog", b =>
+                {
+                    b.Navigation("Categories");
+                });
+
             modelBuilder.Entity("Entities.Concrete.Category", b =>
                 {
-                    b.Navigation("CompanyCategories");
-
                     b.Navigation("Products");
 
                     b.Navigation("SubCategories");
@@ -317,7 +345,7 @@ namespace DataAccess.Migrations
 
             modelBuilder.Entity("Entities.Concrete.Company", b =>
                 {
-                    b.Navigation("CompanyCategories");
+                    b.Navigation("Users");
                 });
 
             modelBuilder.Entity("Entities.Concrete.User", b =>

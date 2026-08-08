@@ -1,0 +1,31 @@
+﻿@model Entities.Concrete.Catalog
+
+@{
+    ViewData["Title"] = "Yeni Katalog Ekle";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6 offset-md-3">
+            <div class="card shadow-sm border-0 rounded-0">
+                <div class="card-header bg-dark text-white rounded-0">
+                    <h4 class="mb-0 fw-bold">Yeni Katalog Oluştur</h4>
+                </div>
+                <div class="card-body bg-light">
+                    <form asp-controller="Catalog" asp-action="Create" method="post">
+
+                        <div class="mb-4">
+                            <label asp-for="Name" class="form-label fw-bold">Katalog Adı</label>
+                            <input asp-for="Name" class="form-control rounded-0" placeholder="Örn: 2026 İnşaat Malzemeleri Kataloğu" required />
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="/Catalog/Index" class="btn btn-outline-secondary rounded-0 px-4">İptal</a>
+                            <button type="submit" class="btn btn-primary rounded-0 px-5 fw-bold">Kataloğu Kaydet</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
